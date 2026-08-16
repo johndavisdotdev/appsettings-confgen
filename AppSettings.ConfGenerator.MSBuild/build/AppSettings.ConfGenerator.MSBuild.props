@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <AppSettingsFolder Condition="'$(AppSettingsFolder)' == ''">AppSettings</AppSettingsFolder>
+    <ConfFolder Condition="'$(ConfFolder)' == ''">Conf</ConfFolder>
+    <AppSettingsSchemaFileName Condition="'$(AppSettingsSchemaFileName)' == ''">settings.schema.json</AppSettingsSchemaFileName>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/eng/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="AppSettings.ConfGenerator.MSBuild.Tests/AppSettings.ConfGenerator.MSBuild.Tests.csproj" />
+  <Project Path="AppSettings.ConfGenerator.MSBuild/AppSettings.ConfGenerator.MSBuild.csproj" />
+</Solution>

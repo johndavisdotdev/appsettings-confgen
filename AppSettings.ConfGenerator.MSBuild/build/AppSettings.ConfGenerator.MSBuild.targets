@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <!-- Package layout location -->
+    <_ConfGenTasksFolder Condition="'$(_ConfGenTasksFolder)' == ''">$(MSBuildThisFileDirectory)..\tasks\netstandard2.0</_ConfGenTasksFolder>
+    <_ConfGenAssembly Condition="'$(_ConfGenAssembly)' == '' and Exists('$(_ConfGenTasksFolder)\AppSettings.ConfGenerator.MSBuild.dll')">$(_ConfGenTasksFolder)\AppSettings.ConfGenerator.MSBuild.dll</_ConfGenAssembly>
+    
+    <!-- Direct project reference or development location fallback -->
+    <_ConfGenAssembly Condition="'$(_ConfGenAssembly)' == '' and Exists('$(MSBuildThisFileDirectory)..\bin\$(Configuration)\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll')">$(MSBuildThisFileDirectory)..\bin\$(Configuration)\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll</_ConfGenAssembly>
+    <_ConfGenAssembly Condition="'$(_ConfGenAssembly)' == '' and Exists('$(MSBuildThisFileDirectory)..\bin\Debug\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll')">$(MSBuildThisFileDirectory)..\bin\Debug\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll</_ConfGenAssembly>
+    <_ConfGenAssembly Condition="'$(_ConfGenAssembly)' == '' and Exists('$(MSBuildThisFileDirectory)..\bin\Release\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll')">$(MSBuildThisFileDirectory)..\bin\Release\netstandard2.0\AppSettings.ConfGenerator.MSBuild.dll</_ConfGenAssembly>
+  </PropertyGroup>
+
+  <UsingTask TaskName="AppSettings.ConfGenerator.MSBuild.GenerateAppConfTask" AssemblyFile="$(_ConfGenAssembly)" />
+
+  <Target Name="GenerateAppConf" BeforeTargets="BeforeBuild;BeforeCompile;CoreCompile">
+    <GenerateAppConfTask ProjectDirectory="$(MSBuildProjectDirectory)"
+                         RootNamespace="$(RootNamespace)"
+                         AppSettingsFolder="$(AppSettingsFolder)"
+                         ConfFolder="$(ConfFolder)"
+                         SchemaFileName="$(AppSettingsSchemaFileName)">
+      <Output TaskParameter="GeneratedFiles" ItemName="_GeneratedAppConfFiles" />
+    </GenerateAppConfTask>
+
+    <ItemGroup Condition="'@(_GeneratedAppConfFiles)' != ''">
+      <Compile Include="@(_GeneratedAppConfFiles)" Exclude="@(Compile)" />
+      <FileWrites Include="@(_GeneratedAppConfFiles)" />
+    </ItemGroup>
+  </Target>
+</Project>
